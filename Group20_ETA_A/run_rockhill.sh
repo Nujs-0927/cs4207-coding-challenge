@@ -9,8 +9,8 @@ ETA_RUN_NAME="${ETA_RUN_NAME:-rockhill_$(date -u +%Y%m%dT%H%M%SZ)}"
 # Confirm cs4207 permits 4 CPUs; never request a specific GPU or the student partition.
 # Keeping library threads at one avoids nested process/thread oversubscription.
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
-srun --partition=cs4207 --cpus-per-task=4 python eta_data.py \
+srun --partition=cs4207 --cpus-per-task=4 --mem=16G python eta_data.py \
   --input-glob "$ETA_INPUT_GLOB" --workers 4 --output "outputs/$ETA_RUN_NAME"
-srun --partition=cs4207 --cpus-per-task=4 python eta_data.py \
+srun --partition=cs4207 --cpus-per-task=4 --mem=16G python eta_data.py \
   --input-glob "$ETA_INPUT_GLOB" --benchmark --repeats 3 --output "outputs/${ETA_RUN_NAME}_benchmark"
 printf '\nSaved outputs/%s and outputs/%s_benchmark\n' "$ETA_RUN_NAME" "$ETA_RUN_NAME"
