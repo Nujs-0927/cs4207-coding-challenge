@@ -1,0 +1,13 @@
+ipykernel>=6
+jupyter>=1
+lightgbm>=4.3,<5
+matplotlib>=3.8,<4
+nbconvert>=7
+nbformat>=5
+numpy>=1.26,<3
+pandas>=2.2,<4
+psutil>=5.9
+pyarrow>=15,<27
+scikit-learn>=1.4,<2
+threadpoolctl>=3.1
+xgboost>=2.0,<4
