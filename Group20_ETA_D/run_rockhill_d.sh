@@ -14,8 +14,8 @@ export ETA_RUN="${ETA_RUN:-rockhill_$(date -u +%Y%m%dT%H%M%SZ)}"
 export ETA_THREADS="${ETA_THREADS:-4}"
 # Pin BLAS/OpenMP to the thread count we ask Slurm for, so timings and results are comparable
 export OMP_NUM_THREADS="$ETA_THREADS" OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
-srun --partition=cs4207 --cpus-per-task="$ETA_THREADS" python -m unittest discover -s tests
-srun --partition=cs4207 --cpus-per-task="$ETA_THREADS" jupyter nbconvert --to notebook --execute \
+srun --partition=cs4207 --cpus-per-task="$ETA_THREADS" --mem=32G python -m unittest discover -s tests
+srun --partition=cs4207 --cpus-per-task="$ETA_THREADS" --mem=32G jupyter nbconvert --to notebook --execute \
   --ExecutePreprocessor.timeout=10800 D_Advanced_Models.ipynb --output "D_Advanced_Models_${ETA_RUN}.ipynb"
-python make_d_materials.py --run "$ETA_RUN"
+srun --partition=cs4207 --mem=1G python make_d_materials.py --run "$ETA_RUN"
 echo "Done: outputs/$ETA_RUN, D_Advanced_Models_${ETA_RUN}.ipynb, D_Poster_Section_EN.html, D_Speaking_EN.txt"
